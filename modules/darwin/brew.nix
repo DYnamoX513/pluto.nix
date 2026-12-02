@@ -101,7 +101,7 @@ in {
       # TecentMetting = 1484048379;
       CotEditor = 1024640650;
       # Wipr2 = 1662217862; # Safari content blocker
-      Bitwarden = 1352778147;
+      # Bitwarden = 1352778147;
     };
 
     taps = [];
@@ -146,6 +146,7 @@ in {
       # "neovide-app" # neovim GUI
       "openinterminal" # for Finder
       # "raycast" # (HotKey: alt/option + space)search, calculate and run scripts(with many plugins)
+      # "tinycast" is preferred
       "stats" # beautiful system monitor
       # "wezterm@nightly" # need manually update through 'brew update wezterm@nightly'
       "ghostty"

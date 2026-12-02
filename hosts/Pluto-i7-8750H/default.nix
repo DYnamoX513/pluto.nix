@@ -36,12 +36,9 @@ let
               # "font-lilex"
               # "font-lilex-nerd-font"
               # Menu bar manager
-              "jordanbaird-ice"
-              "monitorcontrol"
+              "thaw"
               # Eclipse Temurin 8
               "temurin@8"
-              # Vivaldi browser
-              "vivaldi"
             ];
           };
         }
