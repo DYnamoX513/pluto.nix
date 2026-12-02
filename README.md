@@ -138,7 +138,6 @@ with OrbStack updates. Keep local changes in
 
 ## TODO
 
-- [ ] Try Alacritty.
 - [ ] Manage `.clang-tidy`, `.clang-format`, and the harper-ls dictionary.
 
 <details>

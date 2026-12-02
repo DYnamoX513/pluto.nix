@@ -53,8 +53,12 @@ let
     -- and finally, return the configuration to wezterm
     return config
   '';
-in
-  lib.mkMerge [
+in {
+  # wezterm is deprecated in favor of ghostty
+  # disable by default
+  options.dotfiles.wezterm.enable = lib.mkEnableOption "WezTerm";
+
+  config = lib.mkIf config.dotfiles.wezterm.enable (lib.mkMerge [
     {
       programs.wezterm.enable = !brewed;
       # config lua directory
@@ -79,4 +83,5 @@ in
         text = mainConfig;
       };
     })
-  ]
+  ]);
+}

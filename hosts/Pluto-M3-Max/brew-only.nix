@@ -10,8 +10,8 @@
 # e.g., most shell integrations as they use binary paths located in nix store
 let
   # brew and cask packages
-  brewNames = builtins.map (brew: brew.name) osConfig.homebrew.brews;
-  caskNames = builtins.map (brew: brew.name) osConfig.homebrew.casks;
+  brewNames = map (brew: brew.name) osConfig.homebrew.brews;
+  caskNames = map (brew: brew.name) osConfig.homebrew.casks;
   homebrewPackages = brewNames ++ caskNames;
   isProgramInHomebrew = let
     # extra mappings brew -> HM
@@ -22,7 +22,7 @@ let
     # find all programs that are installed by homebrew but have different names in home-manager
     extraPackages = builtins.filter (brew: builtins.elem brew homebrewPackages) (builtins.attrNames hmToBrewPackages);
 
-    mergedPackages = homebrewPackages ++ (builtins.map (pkg: hmToBrewPackages.${pkg}) extraPackages);
+    mergedPackages = homebrewPackages ++ (map (pkg: hmToBrewPackages.${pkg}) extraPackages);
   in
     prog: builtins.elem prog mergedPackages;
 

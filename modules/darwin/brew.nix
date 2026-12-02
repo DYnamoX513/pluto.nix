@@ -100,7 +100,7 @@ in {
       # QQ = 451108668;
       # TecentMetting = 1484048379;
       CotEditor = 1024640650;
-      Wipr2 = 1662217862; # Safari content blocker
+      # Wipr2 = 1662217862; # Safari content blocker
       Bitwarden = 1352778147;
     };
 
@@ -141,23 +141,21 @@ in {
 
     # `brew install --cask`
     casks = [
-      "iina" # video player
-      "keycastr" # show keystroke visualiser
-      "neovide-app" # neovim GUI
+      # "iina" # video player
+      # "keycastr" # show keystroke visualiser
+      # "neovide-app" # neovim GUI
       "openinterminal" # for Finder
-      "raycast" # (HotKey: alt/option + space)search, caculate and run scripts(with many plugins)
+      # "raycast" # (HotKey: alt/option + space)search, calculate and run scripts(with many plugins)
       "stats" # beautiful system monitor
-      # "vivaldi" # Vivaldi browser
-      "wezterm@nightly" # need manually update through 'brew update wezterm@nightly'
+      # "wezterm@nightly" # need manually update through 'brew update wezterm@nightly'
       "ghostty"
 
       # fonts
       "font-ibm-plex-mono"
       "font-ibm-plex-sans"
-      "font-ibm-plex-serif"
-      "font-input"
+      # "font-ibm-plex-serif"
+      # "font-input"
       "font-iosevka"
-      # "font-iosevka-slab"
       # "font-iosevka-ss08" # PragmataPro flavor
 
       # nerd fonts
