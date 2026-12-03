@@ -1,6 +1,6 @@
 {
-  userfullname,
-  useremail,
+  userFullName,
+  userEmail,
   ...
 }: {
   # Home Manager writes Git configuration to $XDG_CONFIG_HOME/git/config.
@@ -14,7 +14,7 @@
 
     # includes = [
     #   {
-    #     # use diffrent email & name for work
+    #     # use different email & name for work
     #     path = "~/work/.gitconfig";
     #     condition = "gitdir:~/work/";
     #   }
@@ -24,8 +24,8 @@
 
     settings = {
       user = {
-        name = userfullname;
-        email = useremail;
+        name = userFullName;
+        email = userEmail;
       };
 
       init.defaultBranch = "main";

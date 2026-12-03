@@ -1,6 +1,6 @@
 {
   lib,
-  userfullname,
+  userFullName,
   isFormula,
   ...
 }: let
@@ -31,7 +31,7 @@
           "reverse"
         ];
         authorColors = {
-          ${userfullname} = "#30A0A0";
+          ${userFullName} = "#30A0A0";
         };
       };
     };

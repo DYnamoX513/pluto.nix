@@ -118,14 +118,16 @@
     # pass to it, with each system as an argument
     forAllSystems = nixpkgs.lib.genAttrs systems;
 
-    username = "pluto";
-    userfullname = "Yuxin Duan";
-    useremail = "yd2614@columbia.edu";
+    defaultUsername = "pluto";
+    # Used as the username for Git commits.
+    defaultUserFullName = "Yuxin Duan";
+    # Used as the default email for Git commits.
+    defaultUserEmail = "yd2614@columbia.edu";
 
     specialArgs =
       inputs
       // {
-        inherit username userfullname useremail mkDarwinConfig mkNixosConfig scanPaths;
+        inherit mkDarwinConfig mkNixosConfig scanPaths;
       };
 
     commonConfig = {
@@ -135,6 +137,9 @@
     }: {
       system,
       hostname,
+      username ? defaultUsername,
+      userFullName ? defaultUserFullName,
+      userEmail ? defaultUserEmail,
       config-modules ? [],
       home-modules ? [],
       # Maps extra Nixpkgs inputs (e.g. { stable = nixpkgs-stable-24_11; }) to pkgs-stable in specialArgs.
@@ -143,8 +148,10 @@
       specialArgsEx =
         specialArgs
         // input-overrides
-        // {
-          inherit hostname system;
+        //
+        # builtins.trace ">>> Building for ${username} (${userFullName}, ${userEmail}) on ${hostname} (${system})"
+        {
+          inherit hostname username userFullName userEmail system;
         }
         // nixpkgs.lib.mapAttrs'
         (name: value:
