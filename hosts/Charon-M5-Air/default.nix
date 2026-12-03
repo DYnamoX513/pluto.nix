@@ -25,12 +25,36 @@ let
       }
     )
   ];
-  home-modules = import ../../home/collect-home-modules.nix {
-    noGui = false;
-    noCli = false;
-    ageSecrets = true;
-    isDarwin = true;
-  };
+  home-modules =
+    [
+      (
+        {
+          config,
+          lib,
+          secretNames,
+          ...
+        }: let
+          hasWorkGitSecret = config.age.secrets ? ${secretNames.workGitconfig};
+        in {
+          programs.git.includes = [
+            {
+              path = "~/Developer/work/.gitconfig";
+              condition = "gitdir:~/Developer/work/";
+            }
+          ];
+
+          home.file."Developer/work/.gitconfig" = lib.mkIf hasWorkGitSecret {
+            source = config.lib.file.mkOutOfStoreSymlink config.age.secrets.${secretNames.workGitconfig}.path;
+          };
+        }
+      )
+    ]
+    ++ import ../../home/collect-home-modules.nix {
+      noGui = false;
+      noCli = false;
+      ageSecrets = true;
+      isDarwin = true;
+    };
 in {
   darwinConfiguration.${hostname} = mkDarwinConfig {
     inherit system hostname username;

@@ -80,10 +80,12 @@
     agenix-intel-mac = {
       # agenix has no matching release line; retain the currently verified revision.
       url = "github:ryantm/agenix/b027ee29d959fda4b60b57566d64c98a202e0feb";
-      inputs.nixpkgs.follows = "nixpkgs-intel-mac";
-      inputs.home-manager.follows = "home-manager-intel-mac";
-      inputs.darwin.follows = "nix-darwin-intel-mac";
-      inputs.systems.url = "github:nix-systems/default/da67096a3b9bf56a91d16901293e51ba5b49a27e";
+      inputs = {
+        systems.url = "github:nix-systems/default/da67096a3b9bf56a91d16901293e51ba5b49a27e";
+        nixpkgs.follows = "nixpkgs-intel-mac";
+        home-manager.follows = "home-manager-intel-mac";
+        darwin.follows = "nix-darwin-intel-mac";
+      };
     };
 
     # my private secrets, it's a private repository, you need to replace it with your own.

@@ -93,11 +93,11 @@
     "my-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1796274386,
-        "narHash": "sha256-nnRUdCVEpq4w+dfId+AA8ydnnB0GcufSUT6iWjrCvzI=",
+        "lastModified": 1796280468,
+        "narHash": "sha256-vfmNcKybCgAYbgS80hr9lYZpWXp+ZjoZB6kCe5dtiHw=",
         "ref": "refs/heads/main",
-        "rev": "4c64c2b76b4d5bd38734f903b94af07c12feb51a",
-        "revCount": 7,
+        "rev": "6c49f3cccef02e08bc6f1e5dbb1eb8220cded3a4",
+        "revCount": 8,
         "type": "git",
         "url": "ssh://git@github.com/DYnamoX513/pluto.nix-secrets.git"
       },

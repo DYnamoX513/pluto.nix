@@ -10,6 +10,9 @@
   userSshDir = "${config.home.homeDirectory}/.ssh";
   sshScopes = ["personal" "work"];
 
+  workGitSecretName = "git-work-gitconfig";
+  workGitSecretFile = "${my-secrets}/git/work.gitconfig.age";
+
   listAgeFiles = dir:
     if builtins.pathExists dir
     then
@@ -71,10 +74,24 @@
       }
     ];
 in {
+  # export secret names for use in other modules
+  _module.args.secretNames = {
+    workGitconfig = workGitSecretName;
+  };
+
   # agenix module
   imports =
     [agenix.homeManagerModules.default]
-    ++ lib.concatMap mkSshScopeSecrets sshScopes;
+    # SSH secrets
+    ++ lib.concatMap mkSshScopeSecrets sshScopes
+    # Work git config
+    ++ lib.optional (builtins.pathExists workGitSecretFile) {
+      age.secrets.${workGitSecretName} = {
+        file = workGitSecretFile;
+        mode = "0400";
+        symlink = true;
+      };
+    };
 
   # Keep a stable symlink address; plaintext stays in agenix's default runtime mountpoint.
   age.secretsDir = "${config.home.homeDirectory}/.agenix";
