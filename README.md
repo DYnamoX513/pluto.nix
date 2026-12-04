@@ -18,6 +18,7 @@ user configuration.
 | Target           | Platform         | Environment                                   |
 | ---------------- | ---------------- | --------------------------------------------- |
 | `Pluto-M3-Max`   | `aarch64-darwin` | MacBook Pro, M3 Max                           |
+| `Charon-M5-Air`  | `aarch64-darwin` | MacBook Air, M5                               |
 | `Pluto-i7-8750H` | `x86_64-darwin`  | MacBook Pro, Intel                            |
 | `Hydra-Orbiting` | `aarch64-linux`  | Headless OrbStack NixOS machine on the M3 Mac |
 
@@ -85,9 +86,10 @@ can remove rollback targets.
 
 ## Notes
 
-- **Live dotfiles:** Neovim, Helix, and WezTerm Lua configurations follow the local
-  checkout. If it moves, set Home Manager's `dotfilesRoot` to an absolute string;
-  it defaults to `${home.homeDirectory}/pluto.nix`.
+- **Live dotfiles:** Neovim, Helix, and (when enabled via `dotfiles.wezterm.enable`)
+  WezTerm Lua configurations follow the local checkout. If it moves, set Home
+  Manager's `dotfilesRoot` to an absolute string; it defaults to
+  `${home.homeDirectory}/pluto.nix`.
 - **Rollback boundaries:** system rollback does not restore Homebrew versions or
   changes to live dotfiles. Do not bump `stateVersion` merely to update dependencies.
 - **Legacy development:** run `nix develop ~/pluto.nix#gcc7` inside Hydra

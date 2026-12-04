@@ -20,9 +20,12 @@
       # prepend
       "export PATH=$HOME/.local/share/nvim/mason/bin:$PATH";
 
-  # cargo + mason language
-  commonLogin = shell: [
+  # cargo (loaded in all shells via .zshenv / fish shellInit)
+  commonEnv = shell: [
     (cargo shell)
+  ];
+  # mason language
+  commonLogin = shell: [
     (mason shell)
   ];
   commonInteractive = shell: [];
@@ -42,6 +45,7 @@ in {
       ];
     };
     plugins = [];
+    envExtra = lib.strings.concatLines (commonEnv "zsh");
     profileExtra = lib.strings.concatLines (commonLogin "zsh");
     initContent = lib.strings.concatLines (commonInteractive "zsh");
   };
@@ -49,6 +53,7 @@ in {
   programs.fish = {
     enable = true;
     preferAbbrs = false;
+    shellInit = lib.strings.concatLines (commonEnv "fish");
     loginShellInit = lib.strings.concatLines (commonLogin "fish");
     interactiveShellInit = lib.strings.concatLines (commonInteractive "fish");
   };

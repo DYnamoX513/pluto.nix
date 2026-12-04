@@ -3,7 +3,7 @@
 ## Wiring
 
 - `flake.nix` builds hosts through `mkDarwinConfig`/`mkNixosConfig`, integrating Home Manager into system rebuilds; there are no standalone home configurations.
-- Darwin targets: `Pluto-M3-Max` (`aarch64-darwin`) and `Pluto-i7-8750H` (`x86_64-darwin`). NixOS target: `Hydra-Orbiting` (`aarch64-linux`), exported by `hosts/Pluto-M3-Max/default.nix`.
+- Darwin targets: `Pluto-M3-Max` (`aarch64-darwin`), `Charon-M5-Air` (`aarch64-darwin`, overrides `username = "administrator"` and conditionally includes work Git config), and `Pluto-i7-8750H` (`x86_64-darwin`). NixOS target: `Hydra-Orbiting` (`aarch64-linux`), exported by `hosts/Pluto-M3-Max/default.nix`.
 - `scanPaths` automatically imports immediate directories and `.nix` files except `default.nix`; adding files to scanned module directories activates them.
 - Home modules are selected in `home/collect-home-modules.nix`. Hydra disables GUI and secrets and imports only `modules/linux/environment.nix`, not all of `modules/linux`.
 - Intel Mac uses the last supported 26.05 release branches through `nixpkgs-intel-mac`, `nix-darwin-intel-mac`, and `home-manager-intel-mac`; `agenix-intel-mac` and its systems input remain commit-pinned.
@@ -26,7 +26,7 @@
 ## Gotchas
 
 - Flake resolution may require SSH access to the private `my-secrets` input, even when the selected host disables secret modules.
-- SSH work-secret links are managed by Home Manager through `mkOutOfStoreSymlink` to agenix's runtime paths. Keep plaintext and identity contents out of Nix expressions/store inputs, do not use `force` to bypass private-key collisions, and do not decrypt secrets or activate their agent merely to validate configuration changes.
+- Scoped SSH secrets (`personal`/`work`) and work Git config links are managed by Home Manager through `mkOutOfStoreSymlink` to agenix's runtime paths. Keep plaintext and identity contents out of Nix expressions/store inputs, do not use `force` to bypass private-key collisions, and do not decrypt secrets or activate their agent merely to validate configuration changes.
 - Darwin requires an existing Homebrew installation.
 - `hosts/Pluto-M3-Max/brew-only.nix` is not imported; the active package-selection mechanism is `home/noarch/brewery.nix`.
 - Neovim, Helix, and WezTerm Lua configs use live out-of-store symlinks under the Home Manager `dotfilesRoot` option (default: `${home.homeDirectory}/pluto.nix`). Override it with an absolute string in a host's home modules to select another checkout; relocation or a worktree does not automatically retarget links.
